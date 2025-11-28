@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Search Filter</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+
+        input {
+            width: 300px;
+            padding: 10px;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            padding: 8px;
+            background: #0ad848;
+            margin-bottom: 5px;
+            border-radius: 4px;
+            
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Live Search Filter for Student List</h2>
+
+    <!-- Search Input -->
+    <input type="text" id="searchBox" placeholder="Search by name or roll number...">
+
+    <!-- Student List -->
+    <ul id="studentList">
+        <li data-name="Amit Kumar" data-roll="101">Amit Kumar – 101</li>
+        <li data-name="Sneha Reddy" data-roll="102">Sneha Reddy – 102</li>
+        <li data-name="Rajesh Sharma" data-roll="103">Rajesh Sharma – 103</li>
+        <li data-name="Divya Patel" data-roll="104">Divya Patel – 104</li>
+        <li data-name="Manoj Singh" data-roll="105">Manoj Singh – 105</li>
+    </ul>
+
+    <script>
+        const searchBox = document.getElementById("searchBox");
+        const students = document.querySelectorAll("#studentList li");
+
+        searchBox.addEventListener("keyup", function () {
+            const query = this.value.toLowerCase();
+
+            students.forEach(student => {
+                const name = student.getAttribute("data-name").toLowerCase();
+                const roll = student.getAttribute("data-roll").toLowerCase();
+
+                if (name.includes(query) || roll.includes(query)) {
+                    student.style.display = "";
+                } else {
+                    student.style.display = "none";
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
